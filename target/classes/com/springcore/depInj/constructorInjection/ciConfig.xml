@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+ 	http://www.springframework.org/schema/beans/spring-beans.xsd
+ 	http://www.springframework.org/schema/context
+	http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+	<bean class="com.springcore.depInj.constructorInjection.Certi"
+		name="cref">
+		<constructor-arg value="Java Certificate" />
+	</bean>
+
+	<bean class="com.springcore.depInj.constructorInjection.Person"
+		name="person1">
+		<constructor-arg name="personId">
+			<value>101</value>
+		</constructor-arg>
+		<constructor-arg name="name" value="Deepak Patil" />
+		<constructor-arg name="certi" ref="cref" />
+	</bean>
+
+	<bean class="com.springcore.depInj.constructorInjection.Addition"
+		name="add1">
+		<constructor-arg type="double">
+			<value>12</value>
+		</constructor-arg>
+
+		<constructor-arg type="double">
+			<value>45</value>
+		</constructor-arg>
+
+	</bean>
+
+</beans>
